@@ -8,7 +8,8 @@
     "instagram",
     "google_business",
     "google_search",
-    "local_ch"
+    "local_ch",
+    "comparis"
   ]);
 
   const normalizeSource = (value) => {
@@ -23,7 +24,8 @@
       local: "local_ch",
       "local.ch": "local_ch",
       search_ch: "local_ch",
-      "search.ch": "local_ch"
+      "search.ch": "local_ch",
+      "comparis.ch": "comparis"
     };
     const normalized = aliases[source] || source;
     return allowedSources.has(normalized) ? normalized : "";
@@ -37,6 +39,7 @@
       if (host.includes("instagram.com")) return "instagram";
       if (host.includes("google.")) return "google_search";
       if (host.endsWith("local.ch") || host.endsWith("search.ch")) return "local_ch";
+      if (host.endsWith("comparis.ch")) return "comparis";
     } catch (_) {
       return "";
     }
@@ -66,11 +69,11 @@
 
   const language = (document.documentElement.lang || "it").slice(0, 2).toLowerCase();
   const translations = {
-    it: { marker: "Fonte", subject: "Richiesta informazioni — Nadia Coiffure", website: "Sito web", google_search: "Ricerca Google", google_business: "Google Business", local_ch: "local.ch", facebook: "Facebook", instagram: "Instagram" },
-    de: { marker: "Quelle", subject: "Informationsanfrage — Nadia Coiffure", website: "Website", google_search: "Google-Suche", google_business: "Google Business", local_ch: "local.ch", facebook: "Facebook", instagram: "Instagram" },
-    fr: { marker: "Source", subject: "Demande d’informations — Nadia Coiffure", website: "Site internet", google_search: "Recherche Google", google_business: "Google Business", local_ch: "local.ch", facebook: "Facebook", instagram: "Instagram" },
-    en: { marker: "Source", subject: "Information request — Nadia Coiffure", website: "Website", google_search: "Google Search", google_business: "Google Business", local_ch: "local.ch", facebook: "Facebook", instagram: "Instagram" },
-    es: { marker: "Fuente", subject: "Solicitud de información — Nadia Coiffure", website: "Sitio web", google_search: "Búsqueda de Google", google_business: "Google Business", local_ch: "local.ch", facebook: "Facebook", instagram: "Instagram" }
+    it: { marker: "Fonte", subject: "Richiesta informazioni — Nadia Coiffure", website: "Sito web", google_search: "Ricerca Google", google_business: "Google Business", local_ch: "local.ch", comparis: "Comparis", facebook: "Facebook", instagram: "Instagram" },
+    de: { marker: "Quelle", subject: "Informationsanfrage — Nadia Coiffure", website: "Website", google_search: "Google-Suche", google_business: "Google Business", local_ch: "local.ch", comparis: "Comparis", facebook: "Facebook", instagram: "Instagram" },
+    fr: { marker: "Source", subject: "Demande d’informations — Nadia Coiffure", website: "Site internet", google_search: "Recherche Google", google_business: "Google Business", local_ch: "local.ch", comparis: "Comparis", facebook: "Facebook", instagram: "Instagram" },
+    en: { marker: "Source", subject: "Information request — Nadia Coiffure", website: "Website", google_search: "Google Search", google_business: "Google Business", local_ch: "local.ch", comparis: "Comparis", facebook: "Facebook", instagram: "Instagram" },
+    es: { marker: "Fuente", subject: "Solicitud de información — Nadia Coiffure", website: "Sitio web", google_search: "Búsqueda de Google", google_business: "Google Business", local_ch: "local.ch", comparis: "Comparis", facebook: "Facebook", instagram: "Instagram" }
   };
   const copy = translations[language] || translations.it;
   const sourceLabel = copy[source] || copy.website;
