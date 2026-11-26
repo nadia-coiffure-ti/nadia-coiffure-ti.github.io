@@ -88,6 +88,8 @@
       }
       link.href = url.toString();
       link.dataset.attributionSource = source;
+      link.dataset.umamiEvent = "contact_whatsapp";
+      link.dataset.umamiEventSource = source;
     } catch (_) {
       // Keep original link if it cannot be parsed.
     }
@@ -103,6 +105,8 @@
       if (!url.searchParams.get("subject")) url.searchParams.set("subject", copy.subject);
       link.href = url.toString();
       link.dataset.attributionSource = source;
+      link.dataset.umamiEvent = "contact_email";
+      link.dataset.umamiEventSource = source;
     } catch (_) {
       // Keep original link if it cannot be parsed.
     }
@@ -110,5 +114,7 @@
 
   document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
     link.dataset.attributionSource = source;
+    link.dataset.umamiEvent = "contact_phone";
+    link.dataset.umamiEventSource = source;
   });
 })();
