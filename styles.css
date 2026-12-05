@@ -346,6 +346,30 @@ ul {
   background: linear-gradient(135deg, var(--lilla-primary) 0%, var(--lilla-dark) 100%);
 }
 
+/* Price list */
+.price-list-page { padding: 48px 0 72px; }
+.price-list-intro { max-width: 820px; margin: 0 auto 28px; padding: 18px 22px; background: rgba(255,255,255,.72); border-left: 5px solid var(--lilla-primary); border-radius: var(--radius-sm); }
+.price-list-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.price-list-section { background: var(--white); border: 1px solid rgba(152,86,163,.28); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-soft); }
+.price-list-section.full { grid-column: 1 / -1; }
+.price-list-section h2 { font-size: 27px; margin-bottom: 12px; }
+.price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 12px 0; border-bottom: 1px dotted rgba(101,39,113,.35); }
+.price-row:last-child { border-bottom: 0; }
+.price-row .price { white-space: nowrap; color: var(--lilla-dark); font-weight: 700; }
+.price-row small { display: block; color: var(--text-light); font-size: 13px; line-height: 1.35; }
+.travel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.travel-item { padding: 18px; border-radius: var(--radius-sm); background: var(--lilla-bg); }
+.travel-item strong { display: block; font-size: 24px; color: var(--lilla-dark); }
+.price-list-contact { margin-top: 28px; padding: 24px; text-align: center; color: var(--white-warm); background: var(--lilla-dark); border-radius: var(--radius); }
+.price-list-contact h2 { color: inherit; margin-bottom: 6px; }
+.price-list-contact a { color: inherit; text-decoration: underline; }
+.price-list-date { margin-top: 20px; text-align: center; color: var(--text-light); font-size: 14px; }
+@media (max-width: 720px) {
+  .price-list-grid, .travel-grid { grid-template-columns: 1fr; }
+  .price-list-section.full { grid-column: auto; }
+  .price-row { gap: 10px; }
+}
+
 /* Page Header */
 .page-header {
   background: var(--white);
